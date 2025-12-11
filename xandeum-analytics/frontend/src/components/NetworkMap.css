@@ -1,0 +1,322 @@
+.network-map-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Map Stats */
+.map-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem !important;
+  opacity: 0;
+}
+
+.map-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.map-stat-icon {
+  padding: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  color: var(--accent-primary);
+  box-shadow: var(--glow-sm);
+}
+
+.map-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.map-stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Visual Map */
+.visual-map {
+  padding: 1.5rem !important;
+  opacity: 0;
+}
+
+.map-visualization {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: 
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+}
+
+/* World map continents (simplified SVG background) */
+.map-visualization::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500'%3E%3Cpath d='M100,200 L150,180 L200,190 L250,170 L300,180 L350,200 L400,190 L450,210 L500,200 L550,220 L600,210 L650,230 L700,220 L750,240 L800,230 L850,250 L900,240' fill='none' stroke='rgba(0,212,255,0.1)' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: cover;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Map Node Markers */
+.map-node {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  cursor: pointer;
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+  z-index: 10;
+}
+
+.map-node::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--glow-md);
+  transition: all 0.3s ease;
+}
+
+.map-node:hover::after {
+  width: 12px;
+  height: 12px;
+  box-shadow: var(--glow-lg);
+}
+
+.map-node-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: var(--accent-glow);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Map Legend */
+.map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: var(--glow-sm);
+}
+
+.legend-dot.online {
+  background: var(--accent-primary);
+}
+
+.legend-note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Country List */
+.country-list {
+  padding: 1.5rem !important;
+  opacity: 0;
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1rem;
+}
+
+.country-item {
+  padding: 1.25rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.country-item:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.country-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.country-flag {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-primary);
+  border: 1px solid var(--border-color);
+}
+
+.country-info {
+  flex: 1;
+}
+
+.country-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.country-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.country-count {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: var(--glow-sm);
+}
+
+/* Cities */
+.city-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.city-tag {
+  padding: 0.25rem 0.75rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.city-tag.more {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* Node Details */
+.country-nodes-details {
+  margin-top: 0.75rem;
+}
+
+.country-nodes-details summary {
+  cursor: pointer;
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.country-nodes-details summary:hover {
+  background: var(--bg-primary);
+}
+
+.node-addresses {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.node-address-item {
+  padding: 0.75rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.node-city {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .map-visualization {
+    height: 300px;
+  }
+  
+  .country-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .map-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
